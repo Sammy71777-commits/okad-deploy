@@ -8,15 +8,24 @@
  * 版本：每发版时递增 CACHE_VERSION，旧缓存会被自动清掉
  */
 
-const CACHE_VERSION = 'okad-v48';
+const CACHE_VERSION = 'okad-v63';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/landing.html',
+  /* 注意:导航文档('/'、'/index.html' 及各页面)绝不预缓存到 static cache。
+     否则老 HTML 会常驻 cache-first,改版后手机一直看到旧代码(搜不到新单等)。
+     导航统一走 network-first,保证每次拿到最新版。 */
+  '/landing',
+  '/ship/china-to-ghana',
+  '/ship/china-to-ghana-cars',
+  '/business-match',
+  '/about',
+  '/blog',
+  '/blog/start-business-ghana-100',
+  '/blog/china-to-ghana-shipping-cost',
+  '/blog/how-to-import-from-china-to-ghana',
   '/manifest.json',
   '/og-cover.png',
   '/icon-192.png',
@@ -80,8 +89,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  /* 导航请求：network-first */
-  if (req.mode === 'navigate' || req.destination === 'document') {
+  /* 导航请求 或 文档类资源：一律 network-first。
+     补充 url.pathname 判断:某些 WebView(微信)把页面请求标成非 navigate,
+     只靠 req.mode 判断会漏,导致旧 HTML 从 cache-first 命中。 */
+  if (req.mode === 'navigate' || req.destination === 'document'
+      || url.pathname === '/' || /\.html?$/i.test(url.pathname)) {
     event.respondWith(networkFirst(req));
     return;
   }

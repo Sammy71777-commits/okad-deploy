@@ -1,0 +1,22 @@
+# ── OKAD AFRICA — Cloudflare Pages 响应头 ──
+# 语法：/path
+#         Header-Name: value
+# 已有的 CSP / HSTS 在 Cloudflare 控制台或 Worker 里设置，这里只补 SEO 相关
+
+# 管理后台：绝不进索引
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+
+# API：不进索引
+/api/*
+  X-Robots-Tag: noindex, nofollow
+
+# 404 页：noindex（Worker 也会带，这里双保险）
+/404.html
+  X-Robots-Tag: noindex, follow
+  Cache-Control: no-store
+
+# sitemap：短缓存，方便改完尽快生效
+/sitemap.xml
+  Cache-Control: public, max-age=1800
+  Content-Type: application/xml; charset=utf-8
