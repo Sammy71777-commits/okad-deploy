@@ -84,6 +84,14 @@ const META_FIX = {
     t: 'Import Cars from China to Ghana — Used Cars & Parts',
     d: 'Import used cars, motorbikes and auto parts from China to Ghana. Sea freight from $230/CBM, samples from 1KG, delivered to Tema Port.',
   },
+  '/business-match-tool': {
+    t: 'Free 6-Step Business Path Finder for Africans',
+    d: 'A free 6-step test that reads your resources, goals and skills, then suggests 3 low-cost business paths with starter products. Validate demand first.',
+  },
+  '/what-business-fits-me': {
+    t: 'What Business Fits Me? Free 4-Minute Test',
+    d: 'Not sure what business to start? Answer a few questions about your resources, skills and goals, and discover 3 low-cost business paths that fit you.',
+  },
   '/blog/china-to-lagos-shipping-time': {
     t: 'China to Lagos Shipping Time: Sea & Air in 2026',
     d: 'How long does China to Lagos shipping really take? Realistic sea and air transit times, plus what causes delays at Apapa and how to plan around them.',
@@ -146,7 +154,7 @@ const META_FIX = {
   },
   '/blog/china-to-cote-divoire-freight-forwarder': {
     t: "Choosing a Freight Forwarder for Côte d'Ivoire",
-    d: "How to pick a freight forwarder for China to Côte d'Ivoire: questions to ask, red flags to avoid, and what a good quote to Abidjan should include.",
+    d: "How to pick a freight forwarder for China to Côte d&#39;Ivoire: questions to ask, red flags to avoid, and what a good quote to Abidjan should include.",
   },
 };
 
@@ -320,15 +328,26 @@ export default {
     const headers = harden(new Headers(res.headers));
     const ctype = headers.get('content-type') || '';
 
-    /* b) SPA 回退识别:200 + HTML + 体积与首页几乎相同(容差 ±8B)。
-       首页约 245–257KB;正常内页最小 46KB(博客列表)、3KB(后台登录),
-       与首页差 3 个数量级,不会误伤。容差取小是为了能分辨仅差十几字节的
-       同类副本(如 /terms/ 与首页差 0B)。 */
-    if (res.status === 200 && ctype.includes('text/html') && path !== '/') {
-      const len = Number(headers.get('content-length') || 0);
-      if (len > 100000 && Math.abs(len - HOME_HTML_SIZE) < 8) {
+    /* b) SPA 回退识别(不依赖 content-length —— Pages 响应是 chunked,没有该头)。
+       判定: 200 + HTML + 非首页路径 + 正文与首页字节一致(用 canonical 指向根做快判,
+       再比对长度/内容)。正常内页 canonical 指向自身,不会命中。
+       首页 canonical = https://www.okadafrica.com/ 是首页独有的指纹。 */
+    if (res.status === 200 && ctype.includes('text/html') && path !== '/' && !path.startsWith('/admin/') && path !== '/admin') {
+      const html = await res.text();
+      const looksLikeHome = /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/www\.okadafrica\.com\/["']/i.test(html)
+        && /<title>OKAD AFRICA — Ship from China to Africa · AI Sourcing/i.test(html);
+      if (looksLikeHome) {
         return new Response(NOT_FOUND_HTML, { status: 404, headers: NOT_FOUND_HEADERS });
       }
+      /* 不是首页 → 落到后面的 sitemap/meta 逻辑(正文已读出,回放) */
+      if (META_FIX[path]) {
+        const fixed = applyMetaFix(path, html);
+        headers.delete('content-length');
+        headers.set('content-type', 'text/html; charset=utf-8');
+        return new Response(fixed, { status: res.status, statusText: res.statusText, headers });
+      }
+      headers.delete('content-length');
+      return new Response(html, { status: res.status, statusText: res.statusText, headers });
     }
 
     /* ── ⑤ sitemap 域名统一 ── */

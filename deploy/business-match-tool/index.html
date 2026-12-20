@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 6-Step Business Path Finder for Africans</title>
+<meta name="description" content="A free 6-step test that reads your resources, goals and skills, then suggests 3 low-cost business paths with starter products. Validate demand first.">
+<link rel="canonical" href="https://www.okadafrica.com/business-match-tool">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://www.okadafrica.com/business-match-tool#webpage","url":"https://www.okadafrica.com/business-match-tool","name":"Free 6-Step Business Path Finder for African Entrepreneurs","description":"Assess your resources, goals and skills, then get three low-cost business paths, starter product ideas and a landed-cost estimate before you invest.","inLanguage":"en"},
+{"@type":"FAQPage","@id":"https://www.okadafrica.com/business-match-tool#faq","mainEntity":[
+{"@type":"Question","name":"How does the business path finder work?","acceptedAnswer":{"@type":"Answer","text":"A free 6-step test: three steps assess your profile, goals and practical skills; three steps match you to business paths with starter product ideas, show your capital, suggested retail price and profit per unit. The principle: validate real demand before you spend money."}},
+{"@type":"Question","name":"Does the test recommend products?","acceptedAnswer":{"@type":"Answer","text":"Yes. After matching you to three low-cost business paths, the result suggests realistic starter products, links to our market-specific best-selling guides, and lets you request a quote on WhatsApp. You still validate demand before buying."}},
+{"@type":"Question","name":"How much money do I need to start?","acceptedAnswer":{"@type":"Answer","text":"You can validate a business idea with as little as USD 100. The test recommends paths and products you can test cheaply before committing to bulk purchases or inventory."}}
+]}
+]}
+</script>
+<style>
+:root{--navy:#0f2745;--orange:#f59e0b;--orange-l:#fff7ed;--mid:#475569;--border:#e2e8f0;--ink:#0f172a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.6}
+.wrap{max-width:880px;margin:auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:14px 0}.nav-in{max-width:880px;margin:auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px}.logo span{color:#fb923c}
+header a.cta{background:var(--orange);color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700}
+.hero{background:linear-gradient(135deg,#fff7ed,#fff,#fffbeb);padding:40px 20px;text-align:center;border-bottom:1px solid var(--border)}
+.hero h1{font-size:30px;margin:0 0 12px;color:var(--navy)}.hero h1 .hl{color:var(--orange)}
+.hero p{color:var(--mid);max-width:640px;margin:0 auto 18px}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 2px 10px rgba(15,39,69,.04)}
+h2{font-size:20px;color:var(--navy);margin:0 0 6px}h3{font-size:15px;color:var(--navy);margin:18px 0 8px}
+.sub{color:var(--mid);font-size:13px;margin:0 0 16px}
+.badge{display:inline-block;background:var(--orange-l);color:var(--orange);font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.5px}
+.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-family:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--orange)}
+.opts{display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:9px;padding:9px 11px;font-size:13px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--orange);background:var(--orange-l)}
+.opt input{width:auto;margin:0}
+button{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+button:hover{filter:brightness(.95)}button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+.btn-link{background:var(--orange);color:#fff;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:800;text-decoration:none;display:inline-block}
+.btn-link:hover{filter:brightness(.95)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.progress{display:flex;gap:6px;margin:16px 0}
+.progress i{flex:1;height:6px;border-radius:4px;background:var(--border)}
+.progress i.on{background:var(--orange)}
+.steps-nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;font-size:12px}
+.steps-nav span{padding:5px 11px;border-radius:999px;background:#f1f5f9;color:var(--mid)}
+.steps-nav span.on{background:var(--navy);color:#fff}.steps-nav span.done{background:#fef3c7;color:#b45309}
+.hidden{display:none!important}
+.match{border:1.5px solid var(--border);border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:12px 0}
+.match strong{color:var(--navy);font-size:15px}.match-num{display:inline-flex;width:24px;height:24px;background:var(--navy);color:#fff;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-right:8px}
+.match p{font-size:13px;color:var(--mid);margin:6px 0}.match p b{color:var(--navy)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:12px;color:var(--navy)}
+.econ{background:linear-gradient(135deg,#fffbeb,#fff7ed);border:2px solid var(--orange);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 16px rgba(245,158,11,.12)}
+.econ-head{font-size:11px;font-weight:800;color:#b45309;letter-spacing:.6px;text-transform:uppercase;margin-bottom:14px}
+.econ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.econ-tile{background:#fff;border:1.5px solid #fed7aa;border-radius:12px;padding:14px 8px;text-align:center}
+.econ-tile .ico{font-size:24px;line-height:1}
+.econ-tile .lbl{font-size:11px;color:var(--mid);margin:5px 0 2px;font-weight:700}
+.econ-tile .num{font-size:23px;font-weight:800;color:var(--navy);line-height:1.2}
+.econ-tile.profit .num{color:#c2410c}
+.econ-tile .sub{font-size:10px;color:#94a3b8;margin-top:3px}
+.split{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:15px 0 6px;border:1px solid #fed7aa;background:#fff}
+.split .c{background:var(--orange);height:100%;transition:width .3s}
+.split .p{background:#c2410c;height:100%;transition:width .3s}
+.split-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);font-weight:700}
+.econ-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px dashed #fed7aa;padding-top:12px;font-size:11px;color:var(--mid)}
+.econ-foot label{font-weight:700;color:var(--navy)}
+.econ-foot input{width:70px;padding:6px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit}
+.final{text-align:center;margin-top:16px}
+.final .btnrow{justify-content:center}
+.final .items{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.ordbox{background:var(--navy);color:#fff;border-radius:12px;padding:14px;margin:12px 0}
+.ordbox .lbl{font-size:10px;color:#fb923c;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.ordbox .ordno{font-size:24px;font-weight:800;letter-spacing:1px;margin:4px 0}
+.ordbox .ordhint{font-size:11px;color:#94a3b8}
+.picks{background:var(--orange-l);border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;margin-top:11px}
+.picks .lbl{font-size:10px;color:#9a3412;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.picks .items{font-size:13px;color:var(--navy);font-weight:700;margin:3px 0 7px}
+.picks a{font-size:12px;color:#c2410c;font-weight:700;text-decoration:none;margin-right:16px;display:inline-block}
+.picks a:hover{text-decoration:underline}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.result-box{background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.result-box .v{font-size:22px;font-weight:800;color:var(--navy)}.result-box .l{font-size:11px;color:var(--mid);margin-top:4px}
+.badge.ok{background:#fff7ed;color:#c2410c}.badge.warn{background:#fee2e2;color:#b91c1c}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:11px 14px;font-size:12px;color:#92400e;margin:14px 0}
+.dim{color:var(--mid);font-size:12px}.loss{color:#dc2626!important}
+.hint{font-size:11px;color:var(--mid);margin-top:3px}
+footer{background:var(--navy);color:#94a3b8;text-align:center;padding:26px 20px;font-size:12px;margin-top:40px}footer a{color:#fb923c}
+@media(max-width:560px){.hero h1{font-size:24px}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav-in"><a class="logo" href="/">OKAD <span>AFRICA</span></a><a class="cta" href="/">Back to home</a></div></header>
+
+<section class="hero"><div class="wrap">
+<h1>From the resources you have,<br>find your <span class="hl">first business path.</span></h1>
+<p>A free 6-step test — about 4 minutes. Tell us who you are and what you can do, get three low-cost business paths with real starter products, then check landed cost and margin before you spend. No guessing, no bulk buying.</p>
+<span class="badge">FREE · NO SIGN-UP · ABOUT 4 MINUTES · SAVED ON YOUR DEVICE</span>
+</div></section>
+
+<div class="wrap">
+<div class="steps-nav" id="stepsNav">
+<span data-s="1">1 Your profile</span><span data-s="2">2 Your goals</span><span data-s="3">3 Your strengths</span><span data-s="4">4 Paths + products</span><span data-s="5">5 Landed cost</span><span data-s="6">6 Margin & next step</span>
+</div>
+<div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- STEP 1 -->
+<section class="card" id="s1">
+<span class="badge">STEP 01 · YOUR PROFILE</span>
+<h2>What cards do you already hold?</h2>
+<p class="sub">6 quick questions. Type a few words — pick from the suggestions where shown. Be honest, there are no wrong answers.</p>
+<div id="s1fields"></div>
+<div class="btnrow"><button onclick="goStep(2)">Continue →</button></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card hidden" id="s2">
+<span class="badge">STEP 02 · YOUR GOALS</span>
+<h2>What kind of business do you want?</h2>
+<p class="sub">3 questions. These change which paths we rank first — so the result fits your ambition and risk comfort.</p>
+<div id="s2fields"></div>
+<div class="btnrow"><button class="ghost" onclick="goStep(1)">← Back</button><button onclick="goStep(3)">Continue →</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card hidden" id="s3">
+<span class="badge">STEP 03 · YOUR STRENGTHS</span>
+<h2>What can you actually do?</h2>
+<p class="sub">Tick everything you are good at — tap a few chips, that is all. Every tick improves your match.</p>
+<div id="s3fields"></div>
+<p class="note hidden" id="s3warn">Please tick at least one strength before generating your report.</p>
+<div class="btnrow"><button class="ghost" onclick="goStep(2)">← Back</button><button onclick="genMatch()">Generate my business paths →</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="card hidden" id="s4">
+<span class="badge">STEP 04 · BUSINESS MATCH + PRODUCT IDEAS</span>
+<h2 id="matchTitle">Three paths worth testing first</h2>
+<p class="sub">Matched to your real resources — plus starter products you can test cheaply, not a container load. Validate demand before you buy.</p>
+<div class="chips" id="dimChips"></div>
+<div id="matchList"></div>
+<div class="btnrow"><button class="ghost" onclick="goStep(3)">← Redo assessment</button><button onclick="goStep(5)">Estimate landed cost →</button></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="card hidden" id="s5">
+<span class="badge">STEP 05 · LANDED COST</span>
+<h2>What does one unit really cost?</h2>
+<p class="sub">Estimate the landed cost per unit from China to your door. Use the typical ranges below if you do not have a quote yet.</p>
+<div class="result-grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="field"><label>Product name</label><input id="f_product" placeholder="e.g. Solar lamp" list="productHints"></div>
+<div class="field"><label>Purchase price (CNY / unit)</label><input id="f_purchase" type="number" min="0" step="0.01" placeholder="35"></div>
+<div class="field"><label>Weight (grams / unit)</label><input id="f_weight" type="number" min="0" step="1" placeholder="500"></div>
+<div class="field"><label>Freight estimate (USD / kg)</label><input id="f_freight" type="number" min="0" step="0.01" placeholder="4.5"><div class="hint">Air ~$4–6/kg · Sea ~$0.8–1.5/kg</div></div>
+<div class="field"><label>USD → CNY rate</label><input id="f_rate" type="number" min="0" step="0.01" value="7.2"></div>
+</div>
+<datalist id="productHints"><option value="Solar lamp"><option value="Phone accessories"><option value="Kitchenware"><option value="Fashion items"><option value="Beauty supplies"><option value="Tool kit"></datalist>
+<div class="result-grid" id="costResults">
+<div class="result-box"><div class="v">—</div><div class="l">Purchase (USD)</div></div>
+<div class="result-box"><div class="v">—</div><div class="l">Freight / unit</div></div>
+<div class="result-box"><div class="v">—</div><div class="l">Landed cost</div></div>
+</div>
+<div class="btnrow"><button class="ghost" onclick="goStep(4)">← Back</button><button onclick="goStep(6)">See margin →</button></div>
+</section>
+
+<!-- STEP 6 -->
+<section class="card hidden" id="s6">
+<span class="badge">STEP 06 · YOUR NUMBERS</span>
+<h2>Three numbers. One decision.</h2>
+<p class="sub">A planning estimate per unit, built on a fixed 30% minimum profit margin. Not net profit — customs duty, last-mile delivery, payment fees and returns are not included. Confirm buyers accept this price in your market before you order.</p>
+<div class="econ">
+<div class="econ-head">Your unit economics · per unit</div>
+<div class="econ-grid">
+<div class="econ-tile"><div class="ico">📦</div><div class="lbl">到岸成本 · Landed cost</div><div class="num" id="vCapital">—</div><div class="sub">purchase + freight / unit</div></div>
+<div class="econ-tile"><div class="ico">🏷️</div><div class="lbl">最低建议零售价 · Min. retail</div><div class="num" id="vRetail">—</div><div class="sub">at fixed 30% margin</div></div>
+<div class="econ-tile profit"><div class="ico">💰</div><div class="lbl">预估利润 · Est. profit</div><div class="num" id="vProfit">—</div><div class="sub">before duty / delivery / fees</div></div>
+</div>
+<div class="split"><div class="c" id="splitCap"></div><div class="p" id="splitPro"></div></div>
+<div class="split-lbl"><span id="splitCapLbl">Cost —</span><span id="splitProLbl">Profit —</span></div>
+</div>
+<div class="final">
+<div class="items" id="nextProduct">Your product idea</div>
+<div class="ordbox hidden" id="ordBox">
+ <div class="lbl">你的订单号 · Your reference</div>
+ <div class="ordno" id="ordNo">—</div>
+ <div class="ordhint">询价或查找产品时，把这个号码发给客服即可 · Quote this number when you contact us</div>
+</div>
+<div class="btnrow">
+ <a id="waMain" class="btn-link" href="https://wa.me/233565015533" target="_blank" rel="noopener">下单 · Order on WhatsApp →</a>
+ <a id="findProduct" class="ghost" href="/blog/" target="_blank" rel="noopener">找产品 · Find products →</a>
+</div>
+<div class="btnrow" style="margin-top:8px">
+ <a id="goHome" class="ghost" href="/">回 OKAD 主页 · Back to home</a>
+ <button class="ghost" onclick="location.reload()">再选一次 · Choose again</button>
+</div>
+<div class="dim" style="margin-top:10px" id="finalNote">Minimum standard price — you decide to order or start over.</div>
+</div>
+</section>
+
+<div class="card">
+<h2>Why this order?</h2>
+<p class="sub">Most people pick a product first and lose money on stock. This tool flips the sequence: understand your resources, pick a path you can test cheaply, see real starter products, know your landed cost, then check the margin — and only then decide whether to invest. The rule is simple: <b>validate real demand before you spend money.</b></p>
+</div>
+</div>
+
+<footer><div class="wrap">© OKAD AFRICA · Ship from China to Africa from 1KG. <a href="/">okadafrica.com</a> · <a href="https://wa.me/233565015533">WhatsApp us</a></div></footer>
+
+<script>
+/* ============ storage ============ */
+var KEY='okad_bpf_v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+var state=load();
+/* promotion source from landing pages; persisted once so a refresh keeps attribution */
+function getSrc(){
+ var fromUrl=new URLSearchParams(location.search).get('src');
+ if(fromUrl){state.src=fromUrl;save();}
+ return state.src||'';
+}
+/* stable order reference, generated once per visitor */
+function orderNo(){
+ if(!state._ordno){var d=new Date(),p2=n=>String(n).padStart(2,'0');
+  state._ordno='OK-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+Math.floor(Math.random()*9000+1000);save();}
+ return state._ordno;
+}
+
+/* ============ data ============ */
+var S1Q=[
+ ['country','Country & city','text','e.g. Accra, Ghana','Accra, Ghana|Lagos, Nigeria|Nairobi, Kenya|Johannesburg, South Africa'],
+ ['skill','Your strongest skill or past work','text','e.g. sales, repair, design, trading','Sales|Repair|Design|Sewing|Trading|Teaching|Cooking|Driving'],
+ ['industry','Industries or people you know','text','e.g. market traders, salon owners, online sellers','Market traders|Shop owners|Salon owners|Construction|Online sellers|Schools|Churches'],
+ ['contacts','People you could work with','text','e.g. 10 market traders, 2 cousins','10 market traders|5 friends|20 online followers|2 family members'],
+ ['budget','Startup capital you can invest (USD)','number','e.g. 100',''],
+ ['goal','What you want from this business','text','e.g. extra income, full-time business','Extra income|Full-time business|Support family|Learn business|Save for school']
+];
+var S2Q=[
+ ['r1','Your risk comfort','Low — test before spending|Medium — small stock is fine|High — ready to invest early'],
+ ['r2','What you want to build','Extra income|Small self-employed business|Scalable business|Social impact'],
+ ['r3','How you like to work','On my own|With a small team|With a community group']
+];
+/* each chip is effective in scoring */
+var CHIPS=[
+ ['sell','Selling / negotiation'],['content','Making content / photos'],['repair','Repair / technical'],
+ ['source','Sourcing / spotting goods'],['organize','Organising / operations'],['language','Languages / translation'],
+ ['service','Customer service'],['newcust','Finding new customers'],['solve','Solving problems with little'],
+ ['delivery','Delivery / logistics'],['community','Community groups'],['money','Managing money / pricing']
+];
+
+/* ============ catalog: 3 paths + starter products ============ */
+var CATALOG=[
+ {title:'Skill-based local service',detail:'Turn a skill (repair, language, organising) plus a workspace or shop into a booked service — very little stock.',
+  test:'Contact 5 potential customers. Ask the most common problem, acceptable price and delivery method.',
+  products:['Tool kit / repair tools','Cleaning supplies','Salon & beauty supplies'],
+  score:c=>1+(c.skills.has('tech')?4:0)+(c.skills.has('language')?1:0)+(c.assets.has('workshop')?3:0)+(c.assets.has('shop')?1:0)+(c.exec.has('service')?3:0)+(c.hours>=8?1:0)+(c.r1==='Low — test before spending'?3:0)},
+ {title:'Social content & merchant acquisition',detail:'Make product content, photos and enquiry copy for nearby small shops, charged per job — start with a phone.',
+  test:'Pick 3 nearby shops, make one free sample, and confirm if they will pay for ongoing work.',
+  products:['Phone accessories','LED ring light / display','Product sample packs'],
+  score:c=>1+(c.skills.has('social')?4:0)+(c.skills.has('language')?2:0)+(c.network.has('traders')?3:0)+(c.network.has('online')?2:0)+(c.assets.has('phone')?2:0)+(c.exec.has('content')?3:0)+(c.budget<=50?1:0)+(c.r2==='Scalable business'?1:0)+(c.r1==='Low — test before spending'?2:0)+c.reach*2},
+ {title:'Community pre-order / small group buying',detail:'Collect clear demand in a community first, then organise one purchase. Agree delivery, refund and price upfront — no big cash outlay.',
+  test:'Show 2–3 verifiable options to one group you know; count real enquiries and acceptable delivery time. Do not take non-refundable deposits.',
+  products:['Solar lamps','Kitchenware','Fabric / clothing'],
+  score:c=>1+(c.skills.has('sales')?2:0)+(c.skills.has('organize')?2:0)+(c.network.has('community')?4:0)+(c.network.has('workers')?2:0)+(c.exec.has('preorder')?3:0)+(c.exec.has('delivery')?1:0)+(c.budget<=50?2:0)+(c.r2==='Social impact'?2:0)+(c.r3==='With a community group'?2:0)+(c.r1==='Low — test before spending'?3:0)+c.reach*2},
+ {title:'Local sourcing & resale',detail:'Pick a few fast-moving goods from an existing shop, merchant contact or wholesale channel. Test demand before choosing stock or pre-order.',
+  test:'Pick one SKU; record local supply price, target customer price and at least 10 buying intentions.',
+  products:['Phone accessories','Fashion items','Home & kitchen goods'],
+  score:c=>1+(c.skills.has('sales')?3:0)+(c.skills.has('style')?2:0)+(c.network.has('traders')?2:0)+(c.network.has('suppliers')?3:0)+(c.assets.has('shop')?3:0)+(c.assets.has('storage')?1:0)+(c.exec.has('inventory')?2:0)+(c.budget>=50?2:0)+(c.r1==='High — ready to invest early'?3:0)+(c.r1==='Low — test before spending'?-10:0)},
+ {title:'Sourcing info / supplier matching service',detail:'Help local buyers collect quotes, check specs and connect to suppliers — charge a clear one-off fee or commission, no multi-level referral.',
+  test:'Find 3 local small merchants and confirm what they actually want to source; test if they will pay for price comparison / inspection / matching.',
+  products:['Sample packs','Product catalogues','Inspection tools'],
+  score:c=>1+(c.skills.has('sales')?2:0)+(c.skills.has('language')?3:0)+(c.skills.has('organize')?2:0)+(c.network.has('suppliers')?4:0)+(c.network.has('traders')?3:0)+(c.exec.has('preorder')?1:0)+(c.hours>=6?1:0)+(c.r2==='Scalable business'?1:0)+(c.r1==='Low — test before spending'?2:0)+c.reach},
+ {title:'Delivery / collection / community convenience',detail:'Turn local transport, storage or a convenient location into pickup, collection or short-distance delivery — agree fees by area and order in advance.',
+  test:'Run 5 real delivery / collection runs in a small area; record distance, time, willingness to pay and error cost.',
+  products:['Delivery bags','Motorbike parts','Packing materials'],
+  score:c=>1+(c.skills.has('organize')?2:0)+(c.network.has('community')?2:0)+(c.network.has('traders')?1:0)+(c.assets.has('transport')?4:0)+(c.assets.has('storage')?2:0)+(c.assets.has('shop')?1:0)+(c.exec.has('delivery')?3:0)+(c.hours>=10?1:0)+(c.r3==='With a community group'?1:0)+(c.r1==='Low — test before spending'?1:0)},
+ {title:'Social referral / single-tier introduction',detail:'Bring customers to real goods or services for a clear one-off referral fee tied to your own valid sale or lead — no downline.',
+  test:'Find one merchant with real stock and a clear price; agree a written single-tier rule and track 5 real leads.',
+  products:['Small consumer goods','Phone accessories','Household items'],
+  score:c=>1+(c.skills.has('social')?3:0)+(c.skills.has('sales')?2:0)+(c.network.has('online')?3:0)+(c.network.has('community')?2:0)+(c.exec.has('content')?2:0)+(c.budget===0?2:0)+(c.r2==='Extra income'?2:0)+(c.r1==='Low — test before spending'?2:0)+c.reach*2}
+];
+var SKILLCN={sales:'Sales/negotiation',social:'Content/social',tech:'Repair/technical',style:'Sourcing/style',organize:'Organising',language:'Language'};
+var NETCN={community:'Community ties',traders:'Merchant contacts',workers:'Colleague/school ties',online:'Social reach',suppliers:'Supplier contacts'};
+var ASSETCN={shop:'Shop/stall',transport:'Transport',storage:'Storage',workshop:'Workspace/tools',phone:'Phone/internet'};
+
+/* ============ market links ============ */
+var WA='https://wa.me/233565015533?text=';
+function marketLink(country){
+ var c=(country||'').toLowerCase();
+ if(/ghana|accra|kumasi/.test(c))return '/blog/best-products-to-import-from-china-to-ghana';
+ if(/nigeria|lagos|abuja/.test(c))return '/blog/best-products-to-import-china-nigeria';
+ if(/kenya|nairobi|mombasa/.test(c))return '/blog/best-products-to-import-china-kenya';
+ if(/south africa|johannesburg|durban|cape town/.test(c))return '/blog/best-products-to-import-china-south-africa';
+ return '/blog/';
+}
+function marketName(country){
+ var c=(country||'').toLowerCase();
+ if(/ghana|accra|kumasi/.test(c))return 'Ghana';
+ if(/nigeria|lagos|abuja/.test(c))return 'Nigeria';
+ if(/kenya|nairobi|mombasa/.test(c))return 'Kenya';
+ if(/south africa|johannesburg|durban|cape town/.test(c))return 'South Africa';
+ return '';
+}
+function quoteLink(product,country,withOrder){
+ var txt='Hello OKAD AFRICA, I am interested in sourcing '+product+(country?(' to '+country):'');
+ if(withOrder)txt+='. My reference: '+orderNo();
+ txt+='. Could you send a quote and shipping cost?';
+ return WA+encodeURIComponent(txt);
+}
+
+/* ============ render forms ============ */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render1(){
+ var h='';S1Q.forEach(q=>{
+  var v=state['s1_'+q[0]]||'';
+  var list=q[4]?(' list="dl_'+q[0]+'"'):'';
+  h+='<div class="field"><label>'+q[1]+'</label><input id="v_'+q[0]+'" type="'+q[2]+'" value="'+esc(v)+'" placeholder="'+q[3]+'"'+list+'>';
+  if(q[4])h+='<datalist id="dl_'+q[0]+'">'+q[4].split('|').map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>';
+  h+='</div>';
+ });document.getElementById('s1fields').innerHTML=h;
+}
+function render2(){
+ var h='';S2Q.forEach(q=>{
+  var v=state['s2_'+q[0]]||'',opts=q[2].split('|');
+  h+='<div class="field"><label>'+q[1]+'</label><div class="opts">'+opts.map(o=>'<label class="opt"><input type="radio" name="p_'+q[0]+'" value="'+esc(o)+'" '+(v===o?'checked':'')+'> '+esc(o)+'</label>').join('')+'</div></div>';
+ });document.getElementById('s2fields').innerHTML=h;
+}
+function render3(){
+ var sel=state.s3_chips||[];
+ document.getElementById('s3fields').innerHTML='<div class="opts">'+CHIPS.map(c=>'<label class="opt"><input type="checkbox" name="chip_'+c[0]+'" value="'+c[0]+'" '+(sel.indexOf(c[0])>=0?'checked':'')+'> '+c[1]+'</label>').join('')+'</div>';
+}
+
+/* ============ navigation ============ */
+function capture(){
+ S1Q.forEach(q=>{var e=document.getElementById('v_'+q[0]);if(e)state['s1_'+q[0]]=e.value.trim()});
+ S2Q.forEach(q=>{var el=document.querySelector('input[name="p_'+q[0]+'"]:checked');if(el)state['s2_'+q[0]]=el.value});
+ state.s3_chips=CHIPS.filter(c=>document.querySelector('input[name="chip_'+c[0]+'"]:checked')).map(c=>c[0]);
+ ['f_product','f_purchase','f_weight','f_freight','f_rate'].forEach(id=>{var e=document.getElementById(id);if(e)state[id]=e.value});
+ save();
+}
+function goStep(n){capture();for(var i=1;i<=6;i++){document.getElementById('s'+i).classList.toggle('hidden',i!==n)}updateNav(n);window.scrollTo({top:0,behavior:'smooth'})}
+function updateNav(cur){
+ document.querySelectorAll('#stepsNav span').forEach(s=>{var n=+s.dataset.s;s.classList.toggle('on',n===cur);s.classList.toggle('done',n<cur)});
+ document.querySelectorAll('#progress i').forEach((b,i)=>b.classList.toggle('on',i<cur));
+}
+
+/* ============ match logic ============ */
+function buildContext(){
+ var exp=(state.s1_skill||'')+' '+(state.s1_industry||'');
+ var net=(state.s1_industry||'')+' '+(state.s1_contacts||'')+' '+(state.s1_skill||'');
+ var ast=exp+' '+(state.s1_contacts||'')+' '+(state.s1_industry||'');
+ var skills=new Set(),network=new Set(),assets=new Set(),exec=new Set(),chips=new Set(state.s3_chips||[]);
+ if(/sales|sell|customer|retail|marketing|销售|客户|零售/.test(exp))skills.add('sales');
+ if(/repair|techn|维修|技术|安装/.test(exp))skills.add('tech');
+ if(/translat|language|翻译|语言/.test(exp))skills.add('language');
+ if(/social|content|photo|design|社媒|内容|设计/.test(exp))skills.add('social');
+ if(/organ|manage|运营|组织|管理/.test(exp))skills.add('organize');
+ if(/style|fashion|beauty|选品|审美/.test(exp))skills.add('style');
+ if(/trader|merchant|shop|market|商户|店|批发/.test(net))network.add('traders');
+ if(/community|group|社群|社区|教会|学校/.test(net))network.add('community');
+ if(/colleague|coworker|同事|机构/.test(net))network.add('workers');
+ if(/whatsapp|facebook|tiktok|instagram|online|社媒|网络/.test(net))network.add('online');
+ if(/supplier|wholesale|供应商|批发/.test(net))network.add('suppliers');
+ if(/shop|store|stall|店|摊位/.test(ast))assets.add('shop');
+ if(/transport|vehicle|motor|bike|car|交通|车辆|配送/.test(ast))assets.add('transport');
+ if(/storage|warehouse|仓库|存放/.test(ast))assets.add('storage');
+ if(/workshop|tools|工具/.test(ast))assets.add('workshop');
+ if(/phone|smartphone|whatsapp|facebook|tiktok/.test(state.s1_skill||''))assets.add('phone');
+ /* chips — every tick counts */
+ if(chips.has('sell')||chips.has('newcust'))skills.add('sales');
+ if(chips.has('content')){skills.add('social');exec.add('content')}
+ if(chips.has('repair')){skills.add('tech');exec.add('service')}
+ if(chips.has('source'))skills.add('style');
+ if(chips.has('organize')||chips.has('money')||chips.has('solve'))skills.add('organize');
+ if(chips.has('language'))skills.add('language');
+ if(chips.has('service'))exec.add('service');
+ if(chips.has('delivery'))exec.add('delivery');
+ if(chips.has('community'))network.add('community');
+ var goal=(state.s1_goal||'')+' '+(state.s2_r2||'');
+ if(/preorder|预售|collect demand|收集需求/.test(goal))exec.add('preorder');
+ if(assets.has('transport'))exec.add('delivery');
+ if(Number(state.s1_budget)>0)exec.add('inventory');
+ var cm=(state.s1_contacts||'').match(/(\d+)/);var reach=cm?Math.min(3,Math.max(1,Math.ceil(Number(cm[1])/10))):(state.s1_contacts?1:0);
+ return {skills:skills,network:network,assets:assets,exec:exec,reach:reach,hours:Number(state.s1_hours)||0,budget:Number(state.s1_budget)||0,
+         city:state.s1_country||'',r1:state.s2_r1||'',r2:state.s2_r2||'',r3:state.s2_r3||''};
+}
+function reasons(t,c){
+ var out=[];var push=(set,names,keys)=>keys.filter(k=>set.has(k)).forEach(k=>out.push(names[k]));
+ if(t==='Skill-based local service'){push(c.skills,SKILLCN,['tech','language']);push(c.assets,ASSETCN,['workshop','shop']);if(c.exec.has('service'))out.push('Willing to provide service')}
+ if(t==='Social content & merchant acquisition'){push(c.skills,SKILLCN,['social','language']);push(c.network,NETCN,['traders','online']);if(c.assets.has('phone'))out.push('Phone / internet');if(c.exec.has('content'))out.push('Willing to make content')}
+ if(t==='Community pre-order / small group buying'){push(c.skills,SKILLCN,['sales','organize']);push(c.network,NETCN,['community','workers']);if(c.exec.has('preorder'))out.push('Collect demand first');if(c.budget<=50)out.push('Low budget — good for validation')}
+ if(t==='Local sourcing & resale'){push(c.skills,SKILLCN,['sales','style']);push(c.network,NETCN,['traders','suppliers']);push(c.assets,ASSETCN,['shop','storage']);if(c.budget>=50)out.push('Has a small test budget')}
+ if(t==='Sourcing info / supplier matching service'){push(c.skills,SKILLCN,['sales','language','organize']);push(c.network,NETCN,['suppliers','traders'])}
+ if(t==='Delivery / collection / community convenience'){push(c.skills,SKILLCN,['organize']);push(c.network,NETCN,['community','traders']);push(c.assets,ASSETCN,['transport','storage','shop']);if(c.exec.has('delivery'))out.push('Willing to handle delivery')}
+ if(t==='Social referral / single-tier introduction'){push(c.skills,SKILLCN,['social','sales']);push(c.network,NETCN,['online','community']);if(c.exec.has('content'))out.push('Willing to make content');if(c.budget===0)out.push('No upfront purchase needed')}
+ out=[...new Set(out)];return out.length?out.slice(0,4):['Your answers do not directly cover this path — validate demand through interviews before spending on stock'];
+}
+function genMatch(){
+ capture();
+ if(!state.s3_chips.length){document.getElementById('s3warn').classList.remove('hidden');return}
+ document.getElementById('s3warn').classList.add('hidden');
+ var c=buildContext();
+ var ranked=CATALOG.map(x=>Object.assign({},x,{pts:x.score(c)})).sort((a,b)=>b.pts-a.pts).slice(0,3);
+ var city=c.city?' — '+esc(c.city):'';
+ document.getElementById('matchTitle').textContent='Three paths to test first'+city;
+ var dims=[['Ability',c.skills.size?c.skills.size+' items':'—'],['Network',c.network.size?c.network.size+' types':'—'],['Local resources',c.assets.size?c.assets.size+' types':'—'],['Reach',c.reach?(c.reach<=1?'1–10 people':c.reach===2?'11–50 people':'50+ people'):'—'],['Capital',c.budget===0?'No upfront cash':'$'+c.budget+' or less']];
+ document.getElementById('dimChips').innerHTML=dims.map(d=>'<span class="chip">'+d[0]+': '+d[1]+'</span>').join('');
+ var mk=marketLink(c.city),mn=marketName(c.city);
+ document.getElementById('matchList').innerHTML=ranked.map((m,i)=>{
+  var guide=mk!=='/blog/'?('<a href="'+mk+'" target="_blank" rel="noopener">See what sells'+(mn?' in '+mn:'')+' →</a>'):('<a href="'+mk+'" target="_blank" rel="noopener">Browse product guides →</a>');
+  var q=quoteLink(m.products[0],c.city);
+  return '<div class="match"><span class="match-num">'+(i+1)+'</span><strong>'+esc(m.title)+'</strong>'+
+   '<p>'+esc(m.detail)+'</p><p><b>Why it fits:</b> '+esc(reasons(m.title,c).join(' · '))+'</p><p><b>First step:</b> '+esc(m.test)+'</p>'+
+   '<div class="picks"><div class="lbl">Starter products to test cheaply</div><div class="items">'+m.products.map(esc).join(' · ')+'</div>'+guide+'<a href="'+q+'" target="_blank" rel="noopener">Ask us for a quote →</a></div></div>';
+ }).join('');
+ goStep(4);
+}
+
+/* ============ cost + margin ============ */
+function nCost(){return Number(state.f_purchase||0)/(Number(state.f_rate||7.2)||7.2)}
+function nFreight(){return Number(state.f_freight||0)*Number(state.f_weight||0)/1000}
+function landed(){return nCost()+nFreight()}
+function renderCost(){
+ var boxes=document.querySelectorAll('#costResults .v');
+ boxes[0].textContent='$'+nCost().toFixed(2);boxes[1].textContent='$'+nFreight().toFixed(2);boxes[2].textContent='$'+landed().toFixed(2);
+}
+function renderMargin(){
+ var capital=landed();
+ var MIN=0.3;
+ var suggested=capital/(1-MIN);
+ if(!isFinite(suggested)||suggested<0)suggested=0;
+ var profit=suggested-capital;
+ var cp=suggested>0?Math.max(0,Math.min(100,capital/suggested*100)):100;
+ var pp=100-cp;
+ document.getElementById('vCapital').textContent='$'+capital.toFixed(2);
+ document.getElementById('vRetail').textContent='$'+suggested.toFixed(2);
+ document.getElementById('vProfit').textContent='$'+profit.toFixed(2);
+ document.getElementById('splitCap').style.width=cp+'%';
+ document.getElementById('splitPro').style.width=pp+'%';
+ document.getElementById('splitCapLbl').textContent='Cost $'+capital.toFixed(2);
+ document.getElementById('splitProLbl').textContent='Profit $'+profit.toFixed(2);
+ var prod=(state.f_product||'').trim();
+ document.getElementById('nextProduct').textContent=prod?('Your product: '+prod):'Your product idea';
+ var fromPromo=!!getSrc();
+ var ordBox=document.getElementById('ordBox');
+ ordBox.classList.toggle('hidden',!fromPromo);
+ if(fromPromo){
+  document.getElementById('ordNo').textContent=orderNo();
+  document.getElementById('waMain').href=quoteLink(prod||'a product',state.s1_country||'',true);
+  document.getElementById('findProduct').href=marketLink(state.s1_country||'');
+  document.getElementById('finalNote').textContent='You came from a discovery page — save your reference above before you order or find products.';
+ }else{
+  document.getElementById('waMain').href=quoteLink(prod||'a product',state.s1_country||'',false);
+  document.getElementById('finalNote').textContent='Thanks for using the test — head back to OKAD AFRICA, or order / choose again.';
+ }
+}
+
+/* ============ init ============ */
+function init(){
+ getSrc();
+ render1();render2();render3();
+ ['f_product','f_purchase','f_weight','f_freight','f_rate'].forEach(id=>{var e=document.getElementById(id);if(e&&state[id])e.value=state[id]});
+ document.querySelectorAll('#s1fields input,#s2fields input,#s3fields input,#s5 input,#s6 input').forEach(e=>e.addEventListener('change',capture));
+ ['f_purchase','f_weight','f_freight','f_rate'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{capture();renderCost();renderMargin()}));
+ renderCost();renderMargin();
+ var saved=state._step||1;if(saved>1)goStep(saved);else updateNav(1);
+}
+var _origGo=goStep;goStep=function(n){capture();state._step=n;save();_origGo(n)};
+init();
+</script>
+<span data-okad-wa-float style="display:none"></span><a href="https://wa.me/233565015533?text=Hello%20OKAD%20AFRICA%2C%20I%20need%20a%20shipping%20quote" aria-label="Chat with OKAD AFRICA on WhatsApp" title="Chat on WhatsApp" style="position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:9999;text-decoration:none;transition:transform .15s" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.26-1.38a9.9 9.9 0 0 0 4.78 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.63 0-3.22-.44-4.61-1.27l-.33-.2-3.12.82.83-3.04-.22-.34a8.25 8.25 0 0 1-1.27-4.41c0-4.56 3.71-8.27 8.27-8.27 2.21 0 4.29.86 5.85 2.42a8.23 8.23 0 0 1 2.42 5.85c0 4.56-3.71 8.24-8.27 8.24zm4.52-6.19c-.25-.12-1.47-.72-1.69-.81-.22-.08-.38-.12-.54.12-.16.25-.62.81-.76.97-.14.16-.28.18-.52.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.28.37-.42.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.54-1.3-.74-1.78-.2-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.17 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.57.18 1.09.16 1.5.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg></a></body>
+</html>
