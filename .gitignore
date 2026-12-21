@@ -52,3 +52,6 @@ ai_tab_*.png
 Check
 Inspect
 Run
+
+# 一次性备份/迁移目录(2026-12-21 移出后端源码时建立)
+.backup-*/

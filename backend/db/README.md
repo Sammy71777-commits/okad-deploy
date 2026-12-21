@@ -22,7 +22,7 @@
 ### 方法 1 — 一键脚本(推荐)
 
 ```bash
-cd /workspace/deploy/ai-worker
+cd /workspace/backend/ai-worker
 bash setup.sh
 ```
 

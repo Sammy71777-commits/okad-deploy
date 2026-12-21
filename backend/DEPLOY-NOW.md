@@ -48,7 +48,7 @@ vs B 方案:1 个 Cloudflare = 1 个 dashboard 管所有
 ### Step 2 — 一键部署脚本 (5 分钟)
 
 ```bash
-cd /workspace/deploy/ai-worker
+cd /workspace/backend/ai-worker
 wrangler login                                  # 打开浏览器登录 Cloudflare
 bash setup.sh                                   # 自动化:创建 D1 → 跑 schema → 设 key → 部署
 ```

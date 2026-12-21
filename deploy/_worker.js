@@ -21,7 +21,7 @@
  *   ④ 补 HSTS / nosniff / Referrer-Policy 响应头(缺哪补哪,不覆盖已有)。
  *   ⑤ 把 sitemap 里的站内域名统一成 www.okadafrica.com(防 staging 域名外泄)。
  *   ⑥ 拦截 /ai-worker/、/db/、/tests/ —— 这些是后端源码与 D1 schema,
- *      放在 deploy/ 里会被 Pages 当静态文件公开(实测线上可下载),一律 404。
+ *      已在 2026-12-21 从 deploy/ 移到仓库根 backend/;此处保留兜底 404。
  */
 
 const ASSETS = { binding: 'ASSETS' };
@@ -289,9 +289,9 @@ export default {
     }
 
     /* ── 服务端源码不该被当静态文件公开 ──
-       ai-worker/、db/、tests/ 是部署 Worker 用的源码(D1 schema、后端逻辑),
-       但它们在 deploy/ 目录里,Pages 会一并当静态资源发出去。
-       实测线上 /ai-worker/worker.js、/db/schema.sql 均 200 可下载。 */
+       2026-12-21 起 ai-worker/、db/、tests/ 已从 deploy/ 移出到仓库根 backend/,
+       这里保留兜底拦截:万一将来有人误放回 deploy/,也仍然返回 404。
+       实测线上 /ai-worker/worker.js、/db/schema.sql 均 404。 */
     if (path.startsWith('/ai-worker/') || path.startsWith('/db/') || path.startsWith('/tests/')) {
       return new Response(NOT_FOUND_HTML, { status: 404, headers: NOT_FOUND_HEADERS });
     }

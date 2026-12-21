@@ -1,11 +1,11 @@
 """Local Worker.js simulator using Python + sqlite3.
-Mirrors /workspace/deploy/ai-worker/worker.js D1 CRUD logic exactly.
+Mirrors /workspace/backend/ai-worker/worker.js D1 CRUD logic exactly.
 Validates all 5 routes + DB CRUD operations end-to-end.
 """
 import sqlite3, sys, json, re
 from io import StringIO
 
-SCHEMA = open('/workspace/deploy/db/schema-d1.sql').read()
+SCHEMA = open('/workspace/backend/db/schema-d1.sql').read()
 
 # --- D1 stub (SQLite with same syntax) ---
 conn = sqlite3.connect(':memory:')

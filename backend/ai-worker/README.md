@@ -14,12 +14,12 @@
 ## 📋 一键部署
 
 ```bash
-cd /workspace/deploy/ai-worker
+cd /workspace/backend/ai-worker
 wrangler login
 bash setup.sh
 ```
 
-完成。详细看 `/workspace/deploy/DEPLOY-NOW.md`。
+完成。详细看 `/workspace/backend/DEPLOY-NOW.md`。
 
 ---
 
@@ -78,7 +78,7 @@ bash setup.sh
 | `kyc_logs` | id | KYC 审计日志 |
 | `fx_snapshots` | id (AUTOINCREMENT) | 汇率历史快照 |
 
-详细 schema:`/workspace/deploy/db/schema-d1.sql`
+详细 schema:`/workspace/backend/db/schema-d1.sql`
 
 ### REST 接口 (Worker 暴露)
 
@@ -206,7 +206,7 @@ ai-worker/
 └── README-EN.md           # 英文版
 ```
 
-数据库 schema 在 `/workspace/deploy/db/schema-d1.sql`。  
+数据库 schema 在 `/workspace/backend/db/schema-d1.sql`。  
 前端代码在 `/workspace/okad_africa_app.html`(DB 模块已对接 Worker)。
 
 ---
