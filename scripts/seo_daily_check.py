@@ -355,7 +355,11 @@ def main():
     # ── 自动修复钩子（有问题才触发）──
     if issues:
         try:
-            r = subprocess.run([sys.executable, os.path.join(ROOT, "auto_fix.py")],
+            # auto_fix.py 与本站脚本同目录（仓库内 scripts/，旧工作区为根目录）
+            _fixer = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_fix.py")
+            if not os.path.exists(_fixer):
+                _fixer = os.path.join(ROOT, "auto_fix.py")
+            r = subprocess.run([sys.executable, _fixer],
                                capture_output=True, text=True, timeout=900, cwd=ROOT)
             print("[auto_fix] " + (r.stdout or r.stderr).strip()[-500:])
         except Exception as e:  # noqa: BLE001
