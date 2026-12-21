@@ -8,7 +8,7 @@
  * 版本：每发版时递增 CACHE_VERSION，旧缓存会被自动清掉
  */
 
-const CACHE_VERSION = 'okad-v63';
+const CACHE_VERSION = 'okad-v64';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const OFFLINE_URL = '/offline.html';
@@ -17,15 +17,15 @@ const STATIC_ASSETS = [
   /* 注意:导航文档('/'、'/index.html' 及各页面)绝不预缓存到 static cache。
      否则老 HTML 会常驻 cache-first,改版后手机一直看到旧代码(搜不到新单等)。
      导航统一走 network-first,保证每次拿到最新版。 */
-  '/landing',
-  '/ship/china-to-ghana',
-  '/ship/china-to-ghana-cars',
-  '/business-match',
-  '/about',
-  '/blog',
-  '/blog/start-business-ghana-100',
-  '/blog/china-to-ghana-shipping-cost',
-  '/blog/how-to-import-from-china-to-ghana',
+  '/landing/',
+  '/ship/china-to-ghana/',
+  '/ship/china-to-ghana-cars/',
+  '/business-match/',
+  '/about/',
+  '/blog/',
+  '/blog/start-business-ghana-100/',
+  '/blog/china-to-ghana-shipping-cost/',
+  '/blog/how-to-import-from-china-to-ghana/',
   '/manifest.json',
   '/og-cover.png',
   '/icon-192.png',

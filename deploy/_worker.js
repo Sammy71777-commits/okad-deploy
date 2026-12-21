@@ -218,9 +218,15 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* META_FIX 的键是无斜杠形态(/about);2026-12-21 起 URL 规范为带斜杠(/about/)。
+   这里做一次归一查找,保证两种形态都能命中。 */
+function metaFixFor(path) {
+  return META_FIX[path] || META_FIX[path.replace(/\/+$/, '')] || null;
+}
+
 /* ── ③ 对 HTML 响应做 meta 精确替换 ── */
 function applyMetaFix(path, html) {
-  const fix = META_FIX[path];
+  const fix = metaFixFor(path);
   if (!fix) return html;
   let out = html;
   const t = escapeHtml(fix.t);
@@ -297,12 +303,15 @@ export default {
     }
 
     /* ── ② 大写路径 301 到小写:Pages 大小写不敏感,避免同页多 URL ──
-       只处理 GET/HEAD,避免影响 POST 与接口。 */
+       只处理 GET/HEAD,避免影响 POST 与接口。
+       2026-12-21: 直接跳到带斜杠的规范形态,避免 /About → /about → /about/ 二次跳转。 */
     if (/[A-Z]/.test(path) && (request.method === 'GET' || request.method === 'HEAD')) {
+      let lower = path.toLowerCase();
+      if (!lower.endsWith('/') && !/\.[a-z0-9]+$/i.test(lower)) lower += '/';
       return new Response(null, {
         status: 301,
         headers: {
-          location: path.toLowerCase() + url.search,
+          location: lower + url.search,
           'cache-control': 'public, max-age=3600',
         },
       });
@@ -340,7 +349,7 @@ export default {
         return new Response(NOT_FOUND_HTML, { status: 404, headers: NOT_FOUND_HEADERS });
       }
       /* 不是首页 → 落到后面的 sitemap/meta 逻辑(正文已读出,回放) */
-      if (META_FIX[path]) {
+      if (metaFixFor(path)) {
         const fixed = applyMetaFix(path, html);
         headers.delete('content-length');
         headers.set('content-type', 'text/html; charset=utf-8');
@@ -359,7 +368,7 @@ export default {
     }
 
     /* ── ③ HTML 响应做 meta 替换 ── */
-    if (ctype.includes('text/html') && META_FIX[path]) {
+    if (ctype.includes('text/html') && metaFixFor(path)) {
       const html = applyMetaFix(path, await res.text());
       headers.delete('content-length');
       headers.set('content-type', 'text/html; charset=utf-8');
