@@ -150,6 +150,11 @@ def main():
         if okd:
             result["verify"] = verify_live()
 
+    # 没有问题就不需要人工介入，也不应写出「待部署」的误导性提示
+    if not issues:
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+
     # 写 pending 报告
     pending = os.path.join(REPORTS, "AUTO-FIX-PENDING.md")
     with open(pending, "w", encoding="utf-8") as f:
@@ -162,8 +167,8 @@ def main():
         if not result["deployed"]:
             f.write("\n## 待部署（需人工执行一次）\n\n")
             f.write("```bash\nexport CLOUDFLARE_API_TOKEN=你的token\n"
-                    "cd /workspace && python3 auto_fix.py\n```\n")
-            f.write("\n或 Cloudflare 控制台：Workers & Pages → okad-africa → 上传 out/site 目录。\n")
+                    "cd <repo> && python3 scripts/auto_fix.py\n```\n")
+            f.write("\n或 Cloudflare 控制台：Workers & Pages → okad-africa → 上传 deploy 目录。\n")
     print(json.dumps(result, ensure_ascii=False))
     return 0
 
