@@ -196,9 +196,12 @@ function adminKeyOk(req, env, url) {
   return k === env.ADMIN_KEY;
 }
 /* 只锁后台/敏感接口。/api/db/* 的 GET 是客户查单、My Cargo 的核心链路,绝不能锁;
-   /api/kyc/photo 的 POST 是客户注册上传证件,也只能锁 GET。 */
+   /api/kyc/photo 的 POST 是客户注册上传证件,也只能锁 GET。
+   users 表例外:GET 能拉出全量客户档案(email/电话/kyc/金额),等于免鉴权拖库,
+   所以 users 的 GET 也要管理密钥 —— 公开流程改成按邮箱单查 /api/user/lookup。 */
 function needsAdminKey(path, method) {
   if (path.indexOf('/api/db/') === 0 && method !== 'GET') return true;
+  if (path === '/api/db/users' && method === 'GET') return true;
   if (path === '/api/kyc/photo' && method === 'GET') return true;
   if (path === '/api/users/stats' || path === '/api/users/detail') return true;
   if (path === '/api/auth/wa-requests') return true;
@@ -360,6 +363,19 @@ export default {
     /* 代理奖励同步:把本机的 referredBy / credit / tier 写上云,后台才看得到 */
     if (path === '/api/users/referral' && req.method === 'POST') {
       return handleUserReferral(req, env);
+    }
+
+    /* 注册/登录前的「这个邮箱注册过没有」判断。
+       以前前端直接 GET /api/db/users 拉全表来找人 —— 免鉴权拖库。
+       这里只回一个布尔 + 极少量字段,不带档案内容。 */
+    if (path === '/api/user/exists' && req.method === 'GET') {
+      return handleUserExists(env, url);
+    }
+
+    /* 客户侧回拉自己的 KYC 审核状态。只回状态字段,按邮箱/手机过滤,
+       绝不回档案/金额,也不允许不带条件拉全表。 */
+    if (path === '/api/user/kyc-status' && req.method === 'GET') {
+      return handleUserKycStatus(env, url);
     }
 
     const dbMatch = path.match(/^\/api\/db\/([a-z_]+)$/);
@@ -2132,6 +2148,57 @@ async function getUserByEmail(env, email) {
     const r = await env.DB.prepare('SELECT * FROM users WHERE lower(trim(email)) = ? LIMIT 1').bind(email).all();
     return (r.results && r.results[0]) || null;
   } catch (e) { return null; }
+}
+
+/* /api/user/exists?email=xxx —— 只回答"注册过没有",不回任何档案字段。
+   替代前端原先"拉 500 条 users 再 find"的写法(那等于公开全表)。 */
+async function handleUserExists(env, url) {
+  const em = emailKey(url.searchParams.get('email') || '');
+  if (!em || em.indexOf('@') < 1) return json({ ok: false, error: 'email required' }, 400);
+  if (!env.DB) return json({ ok: false, error: 'DB not configured' }, 503);
+  try {
+    const r = await env.DB.prepare(
+      'SELECT email, name, phone FROM users WHERE lower(trim(email)) = ? LIMIT 1'
+    ).bind(em).all();
+    const u = (r.results && r.results[0]) || null;
+    return json({ ok: true, exists: !!u, email: u ? (u.email || em) : em });
+  } catch (e) {
+    return json({ ok: false, error: String(e && e.message || e) }, 500);
+  }
+}
+
+/* /api/user/kyc-status?email=xxx 或 ?phone=xxx —— 客户看自己的审核结果。
+   必须带邮箱或手机(不允许空条件),只回 KYC 相关 4 个字段。 */
+async function handleUserKycStatus(env, url) {
+  const em = emailKey(url.searchParams.get('email') || '');
+  const ph = String(url.searchParams.get('phone') || '').replace(/\D/g, '');
+  if (!em && !ph) return json({ ok: false, error: 'email or phone required' }, 400);
+  if (!env.DB) return json({ ok: false, error: 'DB not configured' }, 503);
+  try {
+    let row = null;
+    if (em) {
+      const r = await env.DB.prepare(
+        'SELECT email, kyc_status, kyc_reason, kyc_ts, kyc_by FROM users WHERE lower(trim(email)) = ? LIMIT 1'
+      ).bind(em).all();
+      row = (r.results && r.results[0]) || null;
+    }
+    if (!row && ph) {
+      const r = await env.DB.prepare(
+        "SELECT email, kyc_status, kyc_reason, kyc_ts, kyc_by FROM users WHERE replace(COALESCE(phone,''),' ','') LIKE ? LIMIT 1"
+      ).bind('%' + ph.slice(-9)).all();
+      row = (r.results && r.results[0]) || null;
+    }
+    if (!row) return json({ ok: true, found: false });
+    return json({
+      ok: true, found: true,
+      kycStatus: row.kyc_status || 'pending',
+      kycReason: row.kyc_reason || '',
+      kycTs: row.kyc_ts || 0,
+      kycBy: row.kyc_by || ''
+    });
+  } catch (e) {
+    return json({ ok: false, error: String(e && e.message || e) }, 500);
+  }
 }
 
 /* ==================================================================

@@ -341,8 +341,39 @@ var DB = {
     },
 
     listAllUsers: async function(){
+      /* 后台专用:需要管理密钥(服务器 ADMIN_KEY)。公开流程请用 emailExists()。 */
       var r = await this._rest('GET', 'users', 'order=regTs.desc&limit=500');
       return (r && r.rows) ? r.rows : [];
+    },
+
+    /* 公开流程用:只问"这个邮箱注册过没有",服务端不回任何档案字段。
+       替代以前"拉 500 条 users 再 find"的写法 —— 那等于把客户全表公开。 */
+    emailExists: async function(email){
+      var em = String(email || '').trim().toLowerCase();
+      if(!em) return false;
+      try{
+        var base = (this.cfg && this.cfg.workerUrl) ? this.cfg.workerUrl.replace(/\/$/,'') : apiBase();
+        var res = await fetch(base + '/api/user/exists?email=' + encodeURIComponent(em));
+        if(!res.ok) return false;
+        var d = await res.json();
+        return !!(d && d.ok && d.exists);
+      }catch(e){ return false; }
+    },
+
+    /* 只回自己的 KYC 审核状态(按邮箱/手机过滤),用于客户侧回拉审核结果。
+       以前这里是拉全表再 find —— 现在服务端只回这一条,不回别人。 */
+    getKycStatus: async function(email, phone){
+      var q = [];
+      if(email) q.push('email=' + encodeURIComponent(String(email).trim().toLowerCase()));
+      if(phone) q.push('phone=' + encodeURIComponent(String(phone).trim()));
+      if(!q.length) return null;
+      try{
+        var base = (this.cfg && this.cfg.workerUrl) ? this.cfg.workerUrl.replace(/\/$/,'') : apiBase();
+        var res = await fetch(base + '/api/user/kyc-status?' + q.join('&'));
+        if(!res.ok) return null;
+        var d = await res.json();
+        return (d && d.ok) ? d : null;
+      }catch(e){ return null; }
     },
 
     /* ===== orders ===== */
@@ -9717,11 +9748,11 @@ async function sendCode(mode){
   if(mode === 'login' || mode === 'reset'){
     var users = getAllUsers();
     var existing = users.find(function(u){ return u.email === email; });
-    /* 也查云端 */
+    /* 也查云端 —— 只问"这个邮箱存在吗",不再拉全表(全表 GET 已加管理密钥) */
     if(!existing && DB && DB.cfg){
       try{
-        var cloud = await DB.listAllUsers();
-        if(cloud && cloud.length) existing = cloud.find(function(u){ return u.email === email; });
+        var ex = await DB.emailExists(email);
+        if(ex) existing = { email: email };
       }catch(e){}
     }
     if(!existing){
@@ -10453,18 +10484,16 @@ async function finishLoginByEmail(email, silent, goHome, trustedProfile){
     saveAllUsers(users);
   }
   if(!existing){
-    /* 本地没有,查云端 */
+    /* 本地没有,查云端 —— 只问"存在吗",不拉全表 */
     try{
       if(DB && !DB.cfg) DB.init();
       if(DB && DB.cfg){
-        var cloud = await DB.listAllUsers();
-        if(cloud && cloud.length){
-          existing = cloud.find(function(u){ return u.email === email; });
-          /* 云端有但本地没有 → 同步到本地 */
-          if(existing){
-            users.push(existing);
-            saveAllUsers(users);
-          }
+        var ex = await DB.emailExists(email);
+        if(ex) existing = { email: email };
+        /* 云端有但本地没有 → 同步到本地 */
+        if(existing){
+          users.push(existing);
+          saveAllUsers(users);
         }
       }
     }catch(e){ console.warn('[doLogin cloud lookup]', e); }
@@ -10592,8 +10621,7 @@ async function doQuickRegister(){
   var existing = users.find(function(u){ return String(u.email||'').toLowerCase()===email; });
   if(!existing){
     try{ if(DB && !DB.cfg) DB.init(); if(DB && DB.cfg){
-      var cloud = await DB.listAllUsers();
-      if(cloud && cloud.length) existing = cloud.find(function(u){ return String(u.email||'').toLowerCase()===email; });
+      if(await DB.emailExists(email)) existing = { email: email };
     }}catch(e){}
   }
   if(existing){
@@ -10695,8 +10723,7 @@ async function doRegister(){
   if(!existing){
     try{
       if(DB && DB.cfg){
-        var cloud = await DB.listAllUsers();
-        if(cloud && cloud.length) existing = cloud.find(function(u){ return u.email === email; });
+        if(await DB.emailExists(email)) existing = { email: email };
       }
     }catch(e){}
   }
@@ -16455,13 +16482,8 @@ function syncMyKycFromCloud(force){
   var em = (currentUser.email||'').toLowerCase();
   var ph = (currentUser.phone||'').replace(/\s+/g,'');
   if(!em && !ph) return Promise.resolve(false);
-  return DB.listAllUsers().then(function(rows){
-    var hit = null;
-    (rows||[]).forEach(function(r){
-      if(hit || !r) return;
-      if(em && (r.email||'').toLowerCase() === em) hit = r;
-      else if(ph && (r.phone||'').replace(/\s+/g,'') === ph) hit = r;
-    });
+  /* 只查自己这一条(按邮箱/手机过滤),不再拉全表 */
+  return DB.getKycStatus(em, ph).then(function(hit){
     if(!hit || !hit.kycStatus) return false;
     if(hit.kycStatus === (currentUser.kycStatus||'pending')) return false;
     currentUser.kycStatus  = hit.kycStatus;
