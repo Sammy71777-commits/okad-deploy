@@ -31,7 +31,7 @@ const WORKER_NAME = 'shrill-wave-7c04';
 const CANONICAL_HOST = 'www.okadafrica.com';
 
 /* 首页 HTML 体积基准 —— 用于识别 Pages 的 SPA 回退(未命中却返回首页) */
-const HOME_HTML_SIZE = 245422;   /* 线上首页 HTML 字节数,改版后需同步 */
+const HOME_HTML_SIZE = 258198;   /* 线上首页 HTML 字节数,改版后需同步 */
 
 /* 不应透传的逐跳头 */
 const HOP_BY_HOP = new Set([
