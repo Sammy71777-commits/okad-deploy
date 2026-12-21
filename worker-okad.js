@@ -2176,25 +2176,26 @@ async function handleUserKycStatus(env, url) {
   if (!env.DB) return json({ ok: false, error: 'DB not configured' }, 503);
   try {
     let row = null;
+    /* D1 的 users 表列名是 camelCase(kycStatus/kycReason/kycTs/kycBy),不是 snake_case */
     if (em) {
       const r = await env.DB.prepare(
-        'SELECT email, kyc_status, kyc_reason, kyc_ts, kyc_by FROM users WHERE lower(trim(email)) = ? LIMIT 1'
+        'SELECT email, kycStatus, kycReason, kycTs, kycBy FROM users WHERE lower(trim(email)) = ? LIMIT 1'
       ).bind(em).all();
       row = (r.results && r.results[0]) || null;
     }
     if (!row && ph) {
       const r = await env.DB.prepare(
-        "SELECT email, kyc_status, kyc_reason, kyc_ts, kyc_by FROM users WHERE replace(COALESCE(phone,''),' ','') LIKE ? LIMIT 1"
+        "SELECT email, kycStatus, kycReason, kycTs, kycBy FROM users WHERE replace(COALESCE(phone,''),' ','') LIKE ? LIMIT 1"
       ).bind('%' + ph.slice(-9)).all();
       row = (r.results && r.results[0]) || null;
     }
     if (!row) return json({ ok: true, found: false });
     return json({
       ok: true, found: true,
-      kycStatus: row.kyc_status || 'pending',
-      kycReason: row.kyc_reason || '',
-      kycTs: row.kyc_ts || 0,
-      kycBy: row.kyc_by || ''
+      kycStatus: row.kycStatus || 'pending',
+      kycReason: row.kycReason || '',
+      kycTs: row.kycTs || 0,
+      kycBy: row.kycBy || ''
     });
   } catch (e) {
     return json({ ok: false, error: String(e && e.message || e) }, 500);
